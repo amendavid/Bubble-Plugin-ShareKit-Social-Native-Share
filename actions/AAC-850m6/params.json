@@ -1,0 +1,89 @@
+{
+    "category": "plugins",
+    "display": "Share (Universal)",
+    "fields": {
+        "AAD": {
+            "caption": "Channel",
+            "default_val": "native_or_fallback",
+            "doc": "Choose where to share.  native_or_fallback: tries the native share sheet (navigator.share) when available, otherwise falls back to a channel share URL.  system: forces native share only (fails if not supported).  copy: copies the final message to clipboard.  whatsapp, telegram, x/twitter, facebook, linkedin, email, sms: opens the corresponding share intent URL.",
+            "editor": "Dropdown",
+            "name": "channel",
+            "options": "native_or_fallback, system, copy, whatsapp, telegram, messenger, facebook, x, linkedin, email, sms",
+            "rank": 0
+        },
+        "AAE": {
+            "caption": "Title",
+            "doc": "Optional share title. Used by native share (navigator.share) and as the email subject fallback if channel=email.",
+            "editor": "DynamicValue",
+            "name": "title",
+            "optional": true,
+            "rank": 1,
+            "value": "text"
+        },
+        "AAF": {
+            "caption": "Text",
+            "doc": "The main message to share. If both text and url are provided, the plugin builds a combined message (text + newline + url) for channels that accept a single text payload (e.g., WhatsApp).",
+            "editor": "DynamicValue",
+            "long_text": true,
+            "name": "text",
+            "optional": true,
+            "rank": 2,
+            "value": "text"
+        },
+        "AAG": {
+            "caption": "Url",
+            "doc": "A link to include in the share. Note: some channels (Facebook / LinkedIn) mainly support sharing a URL (your text may be ignored by the platform).",
+            "editor": "DynamicValue",
+            "name": "url",
+            "optional": true,
+            "rank": 3,
+            "value": "text"
+        },
+        "AAH": {
+            "caption": "Image",
+            "doc": "Optional image to share only when native sharing supports files (mostly on mobile).",
+            "editor": "DynamicValue",
+            "name": "image_url",
+            "optional": true,
+            "rank": 4,
+            "value": "image"
+        },
+        "AAI": {
+            "caption": "Filename",
+            "doc": "Filename to use when converting image_url into a shareable file.",
+            "editor": "DynamicValue",
+            "name": "filename",
+            "optional": true,
+            "rank": 5,
+            "value": "text"
+        },
+        "AAJ": {
+            "caption": "Open in new tab",
+            "default_val": true,
+            "doc": "When using share intent URLs (WhatsApp/Telegram/X/Facebook/LinkedIn), open the share link in a new tab/window.",
+            "editor": "DynamicValue",
+            "name": "open_in_new_tab",
+            "rank": 6,
+            "value": "boolean"
+        },
+        "AAK": {
+            "caption": "Force fallback",
+            "default_val": false,
+            "doc": "If enabled, the plugin skips native sharing even if supported and directly uses the fallback method (intent URL or clipboard depending on channel).",
+            "editor": "DynamicValue",
+            "name": "force_fallback",
+            "rank": 7,
+            "value": "boolean"
+        },
+        "AAL": {
+            "caption": "Toast language",
+            "default_val": "auto",
+            "editor": "Dropdown",
+            "name": "toast_lang",
+            "optional": true,
+            "options": "auto, fr, en, es",
+            "rank": 8
+        }
+    },
+    "type": "client_side"
+}
